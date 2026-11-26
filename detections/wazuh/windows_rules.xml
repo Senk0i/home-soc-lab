@@ -1,0 +1,37 @@
+<!--
+  Custom Wazuh rules for Windows, written to close gaps found by the Phase 5
+  attack simulations (scripts/windows-sim/run-scenarios.ps1). See IR-003.
+
+  100200  Scheduled task created with schtasks.exe   (gap: nothing fired)
+  100201  Windows event log cleared                   (gap: stock rule only level 5)
+
+  Install: copy to /var/ossec/etc/rules/ on the Wazuh server, run
+  /var/ossec/bin/wazuh-analysisd -t, then restart wazuh-manager.
+-->
+<group name="windows,lab_custom,">
+
+  <!-- Attackers create scheduled tasks to persist or to run code later.
+       Sysmon event 1 records the schtasks.exe process with its command line. -->
+  <rule id="100200" level="10">
+    <if_group>sysmon_event1</if_group>
+    <field name="win.eventdata.image" type="pcre2">(?i)\\schtasks\.exe$</field>
+    <field name="win.eventdata.commandLine" type="pcre2">(?i)[/-]create</field>
+    <description>Scheduled task created via schtasks.exe on $(win.system.computer): possible persistence.</description>
+    <mitre>
+      <id>T1053.005</id>
+    </mitre>
+    <group>persistence,scheduled_task,</group>
+  </rule>
+
+  <!-- Clearing an event log destroys evidence. It is rare in normal operation,
+       so the stock level 5 is raised to 12. -->
+  <rule id="100201" level="12">
+    <if_sid>63104</if_sid>
+    <description>Windows event log cleared on $(win.system.computer): possible anti-forensics.</description>
+    <mitre>
+      <id>T1070.001</id>
+    </mitre>
+    <group>defense_evasion,log_clearing,</group>
+  </rule>
+
+</group>

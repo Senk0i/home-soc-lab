@@ -41,6 +41,12 @@ if (Test-Path $dmzSrc) {
     $compose = Join-Path $repo 'configs\dmz\docker-compose.yml'
     if (Test-Path $compose) { Copy-Item $compose "$stage\dmz" }
 }
+# Windows attack simulations (Phase 5).
+$simSrc = Join-Path $repo 'scripts\windows-sim'
+if (Test-Path $simSrc) {
+    New-Item -ItemType Directory -Force "$stage\windows-sim" | Out-Null
+    Copy-Item "$simSrc\*" "$stage\windows-sim" -Recurse
+}
 $toolsSrc = Join-Path $repo 'tools'
 if (Test-Path $toolsSrc) { Copy-Item "$toolsSrc\*" "$stage\tools" -Recurse }
 

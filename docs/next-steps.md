@@ -2,7 +2,7 @@
 
 Running list of what to do when the lab is next started.
 
-## 1. A real-time honeypot dashboard in Wazuh (planned)
+## 1. A real-time honeypot dashboard in Wazuh (done, imported 2026-11-26)
 
 **Why:** checking alerts with `grep` on the server console works, but it is slow to read and does not show trends. A SOC analyst works in a dashboard.
 
@@ -23,7 +23,7 @@ Running list of what to do when the lab is next started.
 - Exercise rules 100104 (command run) and 100105 (file download) with an interactive honeypot session.
 
 ## 3. Windows-side detections
-Run the Windows attack scenarios from `attack-scenarios/README.md` against `DC01` and `WIN11-CLIENT` and write incident reports.
+Scenarios 2, 3, 6, 9 and 10 run on 2026-11-26 ([IR-003](../incident-reports/IR-003-windows-attack-simulations.md)); two gaps closed with rules 100200 and 100201. Remaining: scenario 7 (lateral movement), a discovery correlation rule, tuning the PowerShell temp-file false positives, and fixing the client's one-hour clock drift.
 
 ## 4. ARTEX LLM-driven pentest (scenario 13)
 Installed on Kali in a Docker Compose stack. See [docs/attacks/artex.md](attacks/artex.md). Pending: aim it at DVWA, run a scoped test, and write `incident-reports/IR-003-artex-dvwa.md` from the results.
@@ -32,8 +32,6 @@ Installed on Kali in a Docker Compose stack. See [docs/attacks/artex.md](attacks
 - Write `REBUILD.md`, a start-to-finish runbook so the lab can be rebuilt from the repo.
 - Add a `lab-start.ps1` and `lab-stop.ps1` for one-command start and shutdown.
 
-## Status when work paused (2026-10-19)
+## Session log
 
-- The honeypot dashboard is generated and ready (`detections/wazuh/dashboards/`) but **not yet imported** into Wazuh. The importer was cancelled at its password prompt.
-- To resume: all VMs were saved with VirtualBox "Save state", so starting them restores them exactly as they were. Start order: firewalls, Wazuh, Docker-DMZ, Kali. Check that `wazuh-control status` shows `remoted` and `analysisd` running before trusting alerts.
-- Next action: on the Wazuh VM run `sudo mount /dev/sr0 /mnt/tools` (if not mounted) and `bash /mnt/tools/detections/dashboards/import-dashboard.sh`, then open Dashboards > "Honeypot: live attack view".
+- 2026-11-26: lab resumed after a month in saved state (Wazuh needed the usual manager restart). Kali moved back to the lab network with its fixed address. Honeypot dashboard imported. Windows simulations run, IR-003 written, two custom Windows rules added and proven live.

@@ -52,6 +52,8 @@ node_modules/
 
 # Installers downloaded on the host and delivered to VMs via the tools ISO
 tools/
+# ...but keep the Wazuh helper scripts that live in detections/wazuh/tools
+!detections/wazuh/tools/
 
 # Terraform / Proxmox (Phase 10): state, variables and tokens never get committed
 *.tfstate
